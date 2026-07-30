@@ -32,6 +32,14 @@ st.markdown("""
     div[data-testid="stMetricValue"] {
         color: #1a5276;
     }
+    div[data-testid="stNumberInput"] input {
+        border: 2px solid #1a5276;
+        border-radius: 6px;
+    }
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        border: 2px solid #1a5276;
+        border-radius: 6px;
+    }
     </style>
 """, unsafe_allow_html=True)
 
