@@ -6,6 +6,35 @@ st.set_page_config(page_title="Insurance Charge Predictor", layout="centered")
 
 model = joblib.load("best_model.pkl")
 
+st.markdown("""
+    <style>
+    .stApp {
+        background-color: #f0f4f8;
+    }
+    h1 {
+        color: #1a5276;
+    }
+    h3 {
+        color: #1a5276;
+    }
+    .stButton>button {
+        background-color: #1a5276;
+        color: white;
+        border-radius: 8px;
+        height: 3em;
+        width: 100%;
+        font-weight: bold;
+    }
+    .stButton>button:hover {
+        background-color: #154360;
+        color: white;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #1a5276;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("Insurance Charge Predictor")
 st.write("Enter your details below to estimate your medical insurance charges.")
 st.divider()
@@ -43,5 +72,5 @@ if st.button("Predict Charges", use_container_width=True):
     prediction = model.predict(input_df)[0]
 
     st.subheader("Result")
-    st.write(f"Calculated BMI: {bmi:.1f}")
-    st.success(f"Predicted insurance charge: ${prediction:,.2f}")
+    st.metric(label="Calculated BMI", value=f"{bmi:.1f}")
+    st.metric(label="Predicted Insurance Charge", value=f"${prediction:,.2f}")
